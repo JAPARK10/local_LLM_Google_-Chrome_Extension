@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "SiteAssist – Local AI for Any Website",
+  "version": "0.1.0",
+  "description": "Instantly chat with any website using a fully local, private AI. No cloud. No API keys.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self' https://*"
+  },
+  "action": {
+    "default_title": "Open SiteAssist"
+  },
+  "side_panel": {
+    "default_path": "src/sidepanel/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "src/background/background.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content/content.ts"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "unlimitedStorage",
+    "sidePanel",
+    "tabs"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/workers/*", "*.wasm", "*.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
